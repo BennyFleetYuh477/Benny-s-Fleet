@@ -115,6 +115,12 @@
     .card h3 { margin: 0 0 8px; font-size: 1.2rem; }
     .card p { margin: 0 0 16px; color: var(--slate); font-size: 0.94rem; }
     .card ul { margin: 0; padding-left: 18px; color: #334155; font-size: 0.92rem; display: grid; gap: 8px; }
+    .service-overview { max-width:900px; margin:0 auto; padding:34px; display:grid; grid-template-columns:.85fr 1.15fr; gap:32px; align-items:center; background:var(--surface); border:1px solid var(--border); border-radius:16px; }
+    .service-overview-intro h3 { margin:16px 0 8px; font-size:clamp(1.35rem,2.8vw,1.8rem); line-height:1.2; }
+    .service-overview-intro p { margin:0; color:var(--slate); }
+    .service-checklist { list-style:none; padding:0; margin:0; display:grid; gap:13px; color:var(--navy); }
+    .service-checklist li { position:relative; padding-left:27px; }
+    .service-checklist li::before { content:"✓"; position:absolute; left:0; color:var(--teal-dark); font-weight:800; }
 
     /* Trust and standards */
     .trust-section { background: #ebe5d6; }
@@ -174,6 +180,7 @@
 
     @media (max-width: 900px) {
       .grid-3, .edv-grid { grid-template-columns: 1fr; }
+      .service-overview { grid-template-columns:1fr; gap:22px; }
     }
     @media (max-width: 720px) {
       nav.desktop { display: none; }
@@ -241,38 +248,20 @@
           <h2>Fleet Interior Cleaning Services</h2>
           <p>Practical interior cleaning options for delivery vans and commercial fleets.</p>
         </div>
-        <div class="grid-3">
-          <article class="card">
-            <div class="num">01</div>
-            <h3>Cab &amp; Interior Cleaning</h3>
-            <p>Routine cleaning to keep the driver workspace tidy and ready for the next route.</p>
-            <ul>
-              <li>Cab surfaces and interior touchpoints</li>
-              <li>Floor and mat cleaning</li>
-              <li>Interior glass cleaning</li>
-            </ul>
-          </article>
-          <article class="card">
-            <div class="num">02</div>
-            <h3>Driver Cab Detail</h3>
-            <p>Focused attention on the areas drivers use throughout the workday.</p>
-            <ul>
-              <li>Vacuuming and floor mat cleaning</li>
-              <li>Dash, console, cupholders and door panels</li>
-              <li>Steering wheel and common touchpoints</li>
-              <li>Interior windshield and side glass</li>
-            </ul>
-          </article>
-          <article class="card">
-            <div class="num">03</div>
-            <h3>Cargo Bay Deep Clean</h3>
-            <p>Deep cleaning for cargo areas to help keep vans organized and ready for service.</p>
-            <ul>
-              <li>Debris removal and cargo floor cleaning</li>
-              <li>Bulkhead, shelving and interior surfaces</li>
-              <li>Interior doors and cargo area touchpoints</li>
-            </ul>
-          </article>
+        <div class="service-overview">
+          <div class="service-overview-intro">
+            <span class="pill">What’s Included</span>
+            <h3>A Cleaner, More Route-Ready Interior</h3>
+            <p>Each service is tailored to the vehicle and the agreed scope of work.</p>
+          </div>
+          <ul class="service-checklist">
+            <li>Vacuuming cab floors and cleaning floor mats</li>
+            <li>Wiping down the dashboard, console, cupholders and door panels</li>
+            <li>Cleaning the steering wheel and frequently touched surfaces</li>
+            <li>Cleaning interior windows and glass</li>
+            <li>Removing debris and cleaning cargo floors</li>
+            <li>Wiping down accessible bulkheads, shelving, doors and cargo surfaces</li>
+          </ul>
         </div>
       </div>
     </section>
