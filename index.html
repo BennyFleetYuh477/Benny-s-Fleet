@@ -76,6 +76,12 @@
     }
     .mobile-nav.open { display: flex; }
 
+    .page-tabs { display:flex; flex-wrap:wrap; gap:8px; padding-top:22px; padding-bottom:4px; }
+    .page-tab { border:1px solid var(--border); background:var(--surface); color:var(--navy); border-radius:999px; padding:10px 15px; font:inherit; font-size:.9rem; font-weight:700; cursor:pointer; }
+    .page-tab:hover, .page-tab.active { background:var(--navy); border-color:var(--navy); color:#fff; }
+    .page-panel[hidden] { display:none !important; }
+    .page-panel { min-height: 390px; }
+
     /* Hero */
     .hero {
       background: radial-gradient(circle at 85% 15%, rgba(197, 164, 91, 0.16), transparent 45%), var(--navy);
@@ -215,7 +221,16 @@
       </div>
     </section>
 
-    <section id="services">
+    <nav class="page-tabs container" aria-label="Website sections" role="tablist">
+      <button class="page-tab active" type="button" role="tab" aria-selected="true" data-tab="services">Services</button>
+      <button class="page-tab" type="button" role="tab" aria-selected="false" data-tab="why-us">Why Benny’s</button>
+      <button class="page-tab" type="button" role="tab" aria-selected="false" data-tab="standard">Our Standard</button>
+      <button class="page-tab" type="button" role="tab" aria-selected="false" data-tab="invest">Invest in Both</button>
+      <button class="page-tab" type="button" role="tab" aria-selected="false" data-tab="edv-plans">EDV Plans</button>
+      <button class="page-tab" type="button" role="tab" aria-selected="false" data-tab="process">How It Works</button>
+    </nav>
+
+    <section id="services" class="page-panel active" data-panel="services">
       <div class="container">
         <div class="section-head">
           <h2>Fleet Interior Cleaning Services</h2>
@@ -257,7 +272,7 @@
       </div>
     </section>
 
-    <section id="why-us" class="trust-section">
+    <section id="why-us" class="trust-section page-panel" data-panel="why-us" hidden>
       <div class="container">
         <div class="section-head">
           <h2>Why Choose Benny’s?</h2>
@@ -280,7 +295,7 @@
       </div>
     </section>
 
-    <section class="standard">
+    <section class="standard page-panel" data-panel="standard" hidden>
       <div class="container standard-inner">
         <span class="pill">The Benny’s Standard</span>
         <h2 style="margin:16px 0 12px;font-size:clamp(1.75rem,3.5vw,2.35rem);">Dependable Work. Clear Communication. Consistent Care.</h2>
@@ -288,15 +303,15 @@
       </div>
     </section>
 
-    <section class="trust-section" style="padding:58px 0;">
+    <section class="trust-section page-panel" data-panel="invest" style="padding:58px 0;" hidden>
       <div class="container standard-inner" style="color:var(--navy);">
         <span class="pill" style="background:var(--navy);border-color:var(--navy);">A Better Fleet Starts with Care</span>
-        <h2 style="margin:16px 0 12px;font-size:clamp(1.75rem,3.5vw,2.35rem);">Your Drivers and Your Fleet Are Your Most Valuable Assets. Invest in Both.</h2>
+        <h2 style="margin:16px 0 12px;font-size:clamp(1.75rem,3.5vw,2.35rem);">Your Drivers and Your Fleet Are Your Most Valuable Assets. Invest in Both with Benny’s.</h2>
         <p style="color:var(--slate);">A clean, cared-for workspace shows your drivers they matter—and helps you take better care of the vehicles your business depends on.</p>
       </div>
     </section>
 
-    <section id="edv-plans" class="edv">
+    <section id="edv-plans" class="edv page-panel" data-panel="edv-plans" hidden>
       <div class="container edv-grid">
         <div>
           <span class="pill" style="background: rgba(15,118,110,0.28); border-color: rgba(94,234,212,0.35); color: #5eead4;">
@@ -346,7 +361,7 @@
       </div>
     </section>
 
-    <section id="process">
+    <section id="process" class="page-panel" data-panel="process" hidden>
       <div class="container">
         <div class="section-head">
           <h2>How It Works</h2>
@@ -368,19 +383,6 @@
             <h3>Consistent Upkeep</h3>
             <p style="margin: 0;">Reliable recurring service with one monthly invoice and ready vans.</p>
           </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="trust-section">
-      <div class="container">
-        <div class="section-head">
-          <h2>A Look at the Work</h2>
-          <p>Real fleet photos will make it easier for customers to see the care and results behind the service.</p>
-        </div>
-        <div class="photo-note">
-          <strong>Real Benny’s Fleet Service photos coming soon</strong>
-          Add your own cab, cargo-area, and before-and-after photos here once you have them. We’ll keep this section free of generic stock imagery.
         </div>
       </div>
     </section>
@@ -486,6 +488,23 @@
   </footer>
 
   <script>
+    const pageTabs = document.querySelectorAll('.page-tab');
+    const pagePanels = document.querySelectorAll('.page-panel');
+    pageTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const target = tab.dataset.tab;
+        pageTabs.forEach((item) => {
+          const selected = item === tab;
+          item.classList.toggle('active', selected);
+          item.setAttribute('aria-selected', String(selected));
+        });
+        pagePanels.forEach((panel) => {
+          panel.hidden = panel.dataset.panel !== target;
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
     const menuBtn = document.getElementById('menuBtn');
     const mobileNav = document.getElementById('mobileNav');
     menuBtn.addEventListener('click', () => {
