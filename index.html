@@ -288,6 +288,14 @@
       </div>
     </section>
 
+    <section class="trust-section" style="padding:58px 0;">
+      <div class="container standard-inner" style="color:var(--navy);">
+        <span class="pill" style="background:var(--navy);border-color:var(--navy);">A Better Fleet Starts with Care</span>
+        <h2 style="margin:16px 0 12px;font-size:clamp(1.75rem,3.5vw,2.35rem);">Your Drivers and Your Fleet Are Your Most Valuable Assets. Invest in Both.</h2>
+        <p style="color:var(--slate);">A clean, cared-for workspace shows your drivers they matter—and helps you take better care of the vehicles your business depends on.</p>
+      </div>
+    </section>
+
     <section id="edv-plans" class="edv">
       <div class="container edv-grid">
         <div>
@@ -381,7 +389,7 @@
       <div class="container form-wrap">
         <div class="section-head">
           <h2>Request a Fleet Quote</h2>
-          <p>Share a few details about your fleet and we’ll respond within one business day.</p>
+          <p>Currently serving Amazon station DDP5 in Levittown, PA. Share a few details about your fleet and we’ll respond within one business day.</p>
         </div>
 
         <form id="quoteForm" action="https://formspree.io/f/xbgbyrpp" method="POST">
@@ -416,8 +424,10 @@
               </select>
             </div>
             <div>
-              <label class="field-label" for="station">Station Code / City (Optional)</label>
-              <input id="station" name="station" type="text" placeholder="Your station code or service city" />
+              <label class="field-label" for="station">Amazon Station</label>
+              <select id="station" name="station" required>
+                <option value="DDP5 - Levittown, PA" selected>DDP5 — Levittown, PA</option>
+              </select>
             </div>
           </div>
           <div class="row-2">
