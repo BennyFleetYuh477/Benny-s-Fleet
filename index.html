@@ -121,6 +121,13 @@
     .trust-card { background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--amber); border-radius: 14px; padding: 26px; }
     .trust-card h3 { margin: 0 0 8px; }
     .trust-card p { color: var(--slate); margin: 0; font-size: .95rem; }
+    .why-standard { max-width:850px; margin:38px auto 0; padding:30px 34px; text-align:center; background:var(--navy-2); color:#fff; border:1px solid var(--navy); border-radius:16px; }
+    .why-standard h3 { margin:14px 0 8px; font-size:clamp(1.3rem,2.8vw,1.8rem); }
+    .why-standard p { color:#e2e8df; margin:0; }
+    .why-invest { max-width:850px; margin:18px auto 0; padding:34px; text-align:center; background:var(--surface); border:1px solid var(--border); border-radius:16px; box-shadow:0 8px 24px rgba(38,59,50,.06); }
+    .why-invest h3 { margin:15px 0 4px; font-size:clamp(1.5rem,3vw,2.1rem); line-height:1.2; }
+    .why-invest p { color:var(--slate); max-width:62ch; margin:10px auto 0; }
+    .why-invest .why-invest-line { color:var(--teal-dark); font-size:1.25rem; font-weight:800; margin-top:8px; }
     .standard { background: var(--navy-2); color: #fff; }
     .standard-inner { max-width: 850px; margin: 0 auto; text-align: center; }
     .standard p { color: #e2e8df; font-size: 1.05rem; }
@@ -224,8 +231,6 @@
     <nav class="page-tabs container" aria-label="Website sections" role="tablist">
       <button class="page-tab active" type="button" role="tab" aria-selected="true" data-tab="services">Services</button>
       <button class="page-tab" type="button" role="tab" aria-selected="false" data-tab="why-us">Why Benny’s</button>
-      <button class="page-tab" type="button" role="tab" aria-selected="false" data-tab="standard">Our Standard</button>
-      <button class="page-tab" type="button" role="tab" aria-selected="false" data-tab="invest">Invest in Both</button>
       <button class="page-tab" type="button" role="tab" aria-selected="false" data-tab="edv-plans">EDV Plans</button>
       <button class="page-tab" type="button" role="tab" aria-selected="false" data-tab="process">How It Works</button>
     </nav>
@@ -292,22 +297,17 @@
             <p>Keep a straightforward service record for each vehicle cleaned.</p>
           </article>
         </div>
-      </div>
-    </section>
-
-    <section class="standard page-panel" data-panel="standard" hidden>
-      <div class="container standard-inner">
-        <span class="pill">The Benny’s Standard</span>
-        <h2 style="margin:16px 0 12px;font-size:clamp(1.75rem,3.5vw,2.35rem);">Dependable Work. Clear Communication. Consistent Care.</h2>
-        <p>Every visit should be straightforward: agree on the scope, work within the schedule, and keep a clear record of the vehicles serviced. No guesswork for your fleet team.</p>
-      </div>
-    </section>
-
-    <section class="trust-section page-panel" data-panel="invest" style="padding:58px 0;" hidden>
-      <div class="container standard-inner" style="color:var(--navy);">
-        <span class="pill" style="background:var(--navy);border-color:var(--navy);">A Better Fleet Starts with Care</span>
-        <h2 style="margin:16px 0 12px;font-size:clamp(1.75rem,3.5vw,2.35rem);">Your Drivers and Your Fleet Are Your Most Valuable Assets. Invest in Both with Benny’s.</h2>
-        <p style="color:var(--slate);">A clean, cared-for workspace shows your drivers they matter—and helps you take better care of the vehicles your business depends on.</p>
+        <div class="why-standard">
+          <span class="pill">The Benny’s Standard</span>
+          <h3>Dependable Work. Clear Communication. Consistent Care.</h3>
+          <p>Every visit should be straightforward: agree on the scope, work within the schedule, and keep a clear record of the vehicles serviced. No guesswork for your fleet team.</p>
+        </div>
+        <div class="why-invest">
+          <span class="pill">A Better Fleet Starts with Care</span>
+          <h3>Your Drivers and Your Fleet Are Your Most Valuable Assets.</h3>
+          <p class="why-invest-line">Invest in Both with Benny’s.</p>
+          <p>A clean, cared-for workspace shows your drivers they matter—and helps you take better care of the vehicles your business depends on.</p>
+        </div>
       </div>
     </section>
 
