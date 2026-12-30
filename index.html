@@ -110,6 +110,17 @@
     .card p { margin: 0 0 16px; color: var(--slate); font-size: 0.94rem; }
     .card ul { margin: 0; padding-left: 18px; color: #334155; font-size: 0.92rem; display: grid; gap: 8px; }
 
+    /* Trust and standards */
+    .trust-section { background: #ebe5d6; }
+    .trust-card { background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--amber); border-radius: 14px; padding: 26px; }
+    .trust-card h3 { margin: 0 0 8px; }
+    .trust-card p { color: var(--slate); margin: 0; font-size: .95rem; }
+    .standard { background: var(--navy-2); color: #fff; }
+    .standard-inner { max-width: 850px; margin: 0 auto; text-align: center; }
+    .standard p { color: #e2e8df; font-size: 1.05rem; }
+    .photo-note { border: 1px dashed #b8ad96; border-radius: 16px; padding: 30px; text-align: center; color: var(--slate); background: rgba(255,253,246,.65); }
+    .photo-note strong { display: block; color: var(--navy); font-size: 1.1rem; margin-bottom: 6px; }
+
     /* EDV section */
     .edv { background: var(--navy); color: #fff; }
     .edv-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: center; }
@@ -169,6 +180,7 @@
         <a href="#services">Services</a>
         <a href="#edv-plans">EDV Monthly Plans</a>
         <a href="#process">How It Works</a>
+        <a href="#why-us">Why Benny’s</a>
         <a href="#quote" class="btn btn-amber">Request a Fleet Quote</a>
       </nav>
       <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileNav">Menu</button>
@@ -177,6 +189,7 @@
       <a href="#services">Services</a>
       <a href="#edv-plans">EDV Monthly Plans</a>
       <a href="#process">How It Works</a>
+      <a href="#why-us">Why Benny’s</a>
       <a href="#quote" class="btn btn-amber">Request a Fleet Quote</a>
     </nav>
   </header>
@@ -241,6 +254,37 @@
             </ul>
           </article>
         </div>
+      </div>
+    </section>
+
+    <section id="why-us" class="trust-section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Why Choose Benny’s?</h2>
+          <p>Fleet interior care built around the realities of commercial delivery operations.</p>
+        </div>
+        <div class="grid-3">
+          <article class="trust-card">
+            <h3>Built for Fleet Operations</h3>
+            <p>Service planned with busy DSP schedules and vehicle availability in mind.</p>
+          </article>
+          <article class="trust-card">
+            <h3>Reliable Scheduling</h3>
+            <p>Coordinate recurring visits around dispatch and return-to-station windows.</p>
+          </article>
+          <article class="trust-card">
+            <h3>Fleet Accountability</h3>
+            <p>Keep a straightforward service record for each vehicle cleaned.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="standard">
+      <div class="container standard-inner">
+        <span class="pill">The Benny’s Standard</span>
+        <h2 style="margin:16px 0 12px;font-size:clamp(1.75rem,3.5vw,2.35rem);">Dependable Work. Clear Communication. Consistent Care.</h2>
+        <p>Every visit should be straightforward: agree on the scope, work within the schedule, and keep a clear record of the vehicles serviced. No guesswork for your fleet team.</p>
       </div>
     </section>
 
@@ -312,6 +356,19 @@
       </div>
     </section>
 
+    <section class="trust-section">
+      <div class="container">
+        <div class="section-head">
+          <h2>A Look at the Work</h2>
+          <p>Real fleet photos will make it easier for customers to see the care and results behind the service.</p>
+        </div>
+        <div class="photo-note">
+          <strong>Real Benny’s Fleet Service photos coming soon</strong>
+          Add your own cab, cargo-area, and before-and-after photos here once you have them. We’ll keep this section free of generic stock imagery.
+        </div>
+      </div>
+    </section>
+
     <section id="quote" style="background: #fff; border-top: 1px solid var(--border);">
       <div class="container form-wrap">
         <div class="section-head">
@@ -352,7 +409,30 @@
             </div>
             <div>
               <label class="field-label" for="station">Station Code / City (Optional)</label>
-              <input id="station" name="station" type="text" placeholder="e.g., DPH8 or Allentown, PA" />
+              <input id="station" name="station" type="text" placeholder="Your station code or service city" />
+            </div>
+          </div>
+          <div class="row-2">
+            <div>
+              <label class="field-label" for="vehicle_mix">Vehicle Types</label>
+              <select id="vehicle_mix" name="vehicle_mix">
+                <option value="">Select vehicle type</option>
+                <option value="EDVs">EDVs</option>
+                <option value="Standard delivery vans">Standard delivery vans</option>
+                <option value="Mixed fleet">Mixed fleet</option>
+                <option value="Other commercial vehicles">Other commercial vehicles</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="frequency">Desired Service Frequency</label>
+              <select id="frequency" name="frequency">
+                <option value="">Select frequency</option>
+                <option value="One-time">One-time service</option>
+                <option value="Weekly">Weekly</option>
+                <option value="Biweekly">Every other week</option>
+                <option value="Monthly">Monthly</option>
+                <option value="Not sure yet">Not sure yet</option>
+              </select>
             </div>
           </div>
           <div>
@@ -379,6 +459,8 @@
     <div class="container footer-inner">
       <div><strong style="color:#fff;">Benny’s <span style="color:var(--amber);">Fleet Service</span></strong> © 2026</div>
       <div class="footer-links">
+        <a href="#services">Services</a>
+        <a href="#why-us">Why Benny’s</a>
         <a href="mailto:benny@bennysfleetservice.com">benny@bennysfleetservice.com</a>
         <a href="#quote">Request a Quote</a>
       </div>
