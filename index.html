@@ -271,6 +271,53 @@
     .section-head h2 { text-transform: uppercase; }
     footer { border-top: 4px solid #35c7e8; }
 
+
+    /* Quiet background character: layered blueprint grid and soft route-line motif */
+    body {
+      background-color: #f3f7fc;
+      background-image:
+        radial-gradient(circle at 1px 1px, rgba(36,91,255,.10) 1px, transparent 1.5px),
+        linear-gradient(rgba(36,91,255,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(36,91,255,.035) 1px, transparent 1px);
+      background-size: 24px 24px, 48px 48px, 48px 48px;
+      background-position: 0 0, 0 0, 0 0;
+    }
+    .page-tabs { position: relative; }
+    .page-tabs::before {
+      content: "FLEET CARE  •  EST. 2026";
+      display: block;
+      flex-basis: 100%;
+      color: #718096;
+      font: 700 .68rem/1.2 "Trebuchet MS", Arial, sans-serif;
+      letter-spacing: .16em;
+      margin: 0 0 2px 3px;
+    }
+    .page-panel:not(.trust-section):not(.edv) {
+      background:
+        radial-gradient(ellipse at 92% 8%, rgba(53,199,232,.10), transparent 28%),
+        radial-gradient(ellipse at 5% 92%, rgba(36,91,255,.055), transparent 30%);
+    }
+    .trust-section {
+      background-color: #eaf2fc;
+      background-image:
+        radial-gradient(circle at 1px 1px, rgba(32,59,92,.10) 1px, transparent 1.5px),
+        linear-gradient(135deg, rgba(53,199,232,.07), transparent 55%);
+      background-size: 26px 26px, auto;
+    }
+    .service-overview, .card, .trust-card, .why-invest, form {
+      box-shadow: 0 10px 28px rgba(20,36,58,.045);
+    }
+    .hero::after {
+      opacity: .19;
+      background-image:
+        repeating-linear-gradient(135deg, transparent 0 15px, rgba(139,223,242,.25) 15px 16px),
+        radial-gradient(circle at 82% 30%, rgba(53,199,232,.22) 0 2px, transparent 3px);
+      background-size: auto, 22px 22px;
+    }
+    footer {
+      background-image: linear-gradient(115deg, rgba(36,91,255,.13), transparent 48%);
+    }
+
   </style>
 </head>
 <body>
