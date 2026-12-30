@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Benny’s Fleet Service | Amazon Van Cleaning &amp; EDV Maintenance</title>
+  <meta name="description" content="On-site commercial van washing, interior sanitization, and recurring monthly EDV maintenance plans built for Amazon DSPs and fleet managers." />
+  <style>
+    :root {
+      --navy: #0f172a;
+      --navy-2: #1e293b;
+      --slate: #475569;
+      --muted: #64748b;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --amber: #f59e0b;
+      --amber-hover: #d97706;
+      --teal: #14b8a6;
+      --teal-dark: #0f766e;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--navy);
+      line-height: 1.55;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--navy-2);
+      color: #fff;
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px; gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.15rem; }
+    .brand-badge {
+      width: 32px; height: 32px; border-radius: 8px;
+      background: var(--amber); color: var(--navy);
+      display: grid; place-items: center; font-weight: 900;
+    }
+    .brand span.accent { color: var(--amber); }
+    nav.desktop { display: flex; align-items: center; gap: 28px; font-size: 0.9rem; color: #cbd5e1; }
+    nav.desktop a:hover { color: #fff; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 11px 18px; border-radius: 10px; font-weight: 700; font-size: 0.92rem;
+      border: 0; cursor: pointer; transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .btn-amber { background: var(--amber); color: var(--navy); }
+    .btn-amber:hover { background: var(--amber-hover); }
+    .btn-outline { border: 1px solid #64748b; color: #fff; background: transparent; }
+    .btn-outline:hover { border-color: #cbd5e1; }
+    .btn-teal { background: var(--teal); color: #042f2e; }
+    .btn-teal:hover { background: #2dd4bf; }
+    .btn-navy { background: var(--navy); color: #fff; width: 100%; padding: 14px; }
+    .btn-navy:hover { background: var(--navy-2); }
+
+    .menu-btn {
+      display: none; background: transparent; border: 1px solid #334155;
+      color: #fff; border-radius: 8px; padding: 6px 10px; font-size: 0.9rem; cursor: pointer;
+    }
+    .mobile-nav {
+      display: none; flex-direction: column; gap: 12px;
+      padding: 14px 20px 20px; background: var(--navy); border-top: 1px solid var(--navy-2);
+    }
+    .mobile-nav.open { display: flex; }
+
+    /* Hero */
+    .hero {
+      background: radial-gradient(circle at 85% 15%, rgba(245, 158, 11, 0.16), transparent 45%), var(--navy);
+      color: #fff; padding: 76px 0 84px;
+    }
+    .pill {
+      display: inline-block; padding: 5px 12px; border-radius: 999px;
+      background: var(--navy-2); border: 1px solid #334155;
+      color: var(--amber); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+    }
+    h1 { font-size: clamp(2.1rem, 5vw, 3.5rem); line-height: 1.1; margin: 18px 0 16px; font-weight: 900; max-width: 18ch; }
+    h1 .accent { color: var(--amber); }
+    .hero p { color: #cbd5e1; font-size: 1.08rem; max-width: 60ch; margin: 0; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .trust-row { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 34px; color: #94a3b8; font-size: 0.9rem; }
+
+    /* Sections */
+    section { padding: 76px 0; }
+    .section-head { text-align: center; max-width: 640px; margin: 0 auto 48px; }
+    .section-head h2 { margin: 0; font-size: clamp(1.75rem, 3.5vw, 2.35rem); font-weight: 800; }
+    .section-head p { margin: 10px 0 0; color: var(--slate); }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 28px;
+    }
+    .num {
+      width: 44px; height: 44px; border-radius: 12px; background: var(--navy); color: var(--amber);
+      display: grid; place-items: center; font-weight: 800; margin-bottom: 18px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 1.2rem; }
+    .card p { margin: 0 0 16px; color: var(--slate); font-size: 0.94rem; }
+    .card ul { margin: 0; padding-left: 18px; color: #334155; font-size: 0.92rem; display: grid; gap: 8px; }
+
+    /* EDV section */
+    .edv { background: var(--navy); color: #fff; }
+    .edv-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: center; }
+    .edv p { color: #cbd5e1; }
+    .edv-list { list-style: none; padding: 0; margin: 20px 0 28px; display: grid; gap: 12px; color: #e2e8f0; font-size: 0.95rem; }
+    .edv-panel { background: var(--navy-2); border: 1px solid #334155; border-radius: 16px; padding: 28px; display: grid; gap: 12px; }
+    .edv-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      background: rgba(15, 23, 42, 0.72); border: 1px solid #334155; border-radius: 12px; padding: 14px 16px;
+    }
+    .edv-row small { display: block; color: #94a3b8; }
+    .badge-teal { background: rgba(20, 184, 166, 0.16); color: #5eead4; padding: 4px 10px; border-radius: 8px; font-size: 0.78rem; font-weight: 700; white-space: nowrap; }
+
+    /* Form */
+    .form-wrap { max-width: 760px; margin: 0 auto; }
+    form { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 32px; display: grid; gap: 20px; }
+    .row-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    label.field-label { display: block; font-size: 0.88rem; font-weight: 700; margin-bottom: 6px; }
+    input[type="text"], input[type="email"], input[type="tel"], select, textarea {
+      width: 100%; padding: 11px 14px; border: 1px solid #cbd5e1; border-radius: 10px;
+      font: inherit; font-size: 0.95rem; background: #fff; color: var(--navy);
+    }
+    input:focus, select:focus, textarea:focus { outline: 2px solid rgba(245, 158, 11, 0.45); border-color: var(--amber); }
+    .checks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .check-item {
+      display: flex; align-items: center; gap: 8px; padding: 10px 12px;
+      border: 1px solid var(--border); border-radius: 10px; font-size: 0.9rem; cursor: pointer;
+    }
+    .status { display: none; padding: 12px 14px; border-radius: 10px; font-size: 0.92rem; font-weight: 600; }
+    .status.ok { display: block; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+    .status.err { display: block; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+
+    /* Footer */
+    footer { background: var(--navy); color: #94a3b8; padding: 36px 0; border-top: 1px solid var(--navy-2); font-size: 0.9rem; }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a:hover { color: #fff; }
+
+    @media (max-width: 900px) {
+      .grid-3, .edv-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      nav.desktop { display: none; }
+      .menu-btn { display: inline-flex; }
+      .row-2, .checks { grid-template-columns: 1fr; }
+      form { padding: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-badge">B</span>
+        <span>Benny’s <span class="accent">Fleet Service</span></span>
+      </a>
+      <nav class="desktop" aria-label="Primary">
+        <a href="#services">Services</a>
+        <a href="#edv-plans">EDV Monthly Plans</a>
+        <a href="#process">How It Works</a>
+        <a href="#quote" class="btn btn-amber">Request a Fleet Quote</a>
+      </nav>
+      <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileNav">Menu</button>
+    </div>
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+      <a href="#services">Services</a>
+      <a href="#edv-plans">EDV Monthly Plans</a>
+      <a href="#process">How It Works</a>
+      <a href="#quote" class="btn btn-amber">Request a Fleet Quote</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="pill">Built for Amazon DSPs &amp; Commercial Fleets</span>
+        <h1>Keep Your Vans Inspection-Ready—<span class="accent">Without Pulling Them Off Route.</span></h1>
+        <p>
+          On-site exterior fleet washing, deep cab &amp; cargo bay sanitization, and recurring monthly
+          <strong>Electric Delivery Van (EDV)</strong> maintenance tailored to your station’s schedule.
+        </p>
+        <div class="hero-actions">
+          <a href="#quote" class="btn btn-amber">Request a Fleet Quote</a>
+          <a href="#edv-plans" class="btn btn-outline">Explore EDV Monthly Plans</a>
+        </div>
+        <div class="trust-row">
+          <span>✓ Insured &amp; Commercial Ready</span>
+          <span>✓ EDV Camera &amp; Sensor Safe</span>
+          <span>✓ Off-Hours / Overnight Service</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <h2>Fleet Cleaning Services</h2>
+          <p>Flexible wash and detailing options designed for high-mileage cargo vans, step vans, and Rivian EDVs.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <div class="num">01</div>
+            <h3>Exterior Fleet Wash</h3>
+            <p>Remove road grime, brake dust, salt, and bugs to keep your brand sharp and prevent corrosion.</p>
+            <ul>
+              <li>Soft-brush / touchless foam wash</li>
+              <li>Wheel well &amp; tire degreasing</li>
+              <li>Exterior glass, mirrors &amp; headlights</li>
+              <li>Biodegradable, runoff-conscious soaps</li>
+            </ul>
+          </article>
+          <article class="card">
+            <div class="num">02</div>
+            <h3>Cab &amp; Interior Sanitization</h3>
+            <p>Give drivers a clean, odor-free workspace every morning—ideal for retention and hygiene checks.</p>
+            <ul>
+              <li>Full vacuum &amp; floor mat scrub</li>
+              <li>Steering wheel, dash &amp; touchpoint disinfection</li>
+              <li>Cupholders, door panels &amp; console wipe-down</li>
+              <li>Interior windshield &amp; side glass polish</li>
+            </ul>
+          </article>
+          <article class="card">
+            <div class="num">03</div>
+            <h3>Cargo Bay &amp; Inspection Prep</h3>
+            <p>Deep-clean shelving, floors, and doors ahead of fleet audits, lease turn-ins, or resets.</p>
+            <ul>
+              <li>Debris removal &amp; full bay sweep/blowout</li>
+              <li>Bulkhead, shelving &amp; floor sanitization</li>
+              <li>Odor neutralization treatment</li>
+              <li>Light adhesive &amp; sticker residue removal</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="edv-plans" class="edv">
+      <div class="container edv-grid">
+        <div>
+          <span class="pill" style="background: rgba(15,118,110,0.28); border-color: rgba(94,234,212,0.35); color: #5eead4;">
+            Recurring Program
+          </span>
+          <h2 style="margin: 16px 0 12px; font-size: clamp(1.75rem, 3.5vw, 2.35rem);">
+            Monthly Service Plans for Electric Delivery Vans (EDVs)
+          </h2>
+          <p>
+            EDVs rely on 360° safety cameras, sensitive exterior sensors, and high-voltage hardware.
+            Our monthly program keeps your electric fleet spotless and safe on a predictable per-van rate.
+          </p>
+          <ul class="edv-list">
+            <li>✓ <strong>Camera &amp; Sensor-Safe Care:</strong> Hand-cleaned lenses with zero harsh high-pressure spraying.</li>
+            <li>✓ <strong>Consistent Monthly Rotation:</strong> Scheduled exterior + cab care with zero route downtime.</li>
+            <li>✓ <strong>Volume DSP Pricing:</strong> Tiered monthly rates for 10, 25, or 50+ vans on one invoice.</li>
+          </ul>
+          <a href="#quote" class="btn btn-teal">Get Custom EDV Pricing</a>
+        </div>
+
+        <div class="edv-panel">
+          <h3 style="margin: 0 0 6px;">What’s Included Each Month</h3>
+          <div class="edv-row">
+            <div><strong>EDV Exterior Safe-Wash</strong><small>Body, wheels, charge-port door check &amp; glass</small></div>
+            <span class="badge-teal">Included</span>
+          </div>
+          <div class="edv-row">
+            <div><strong>360° Camera &amp; Sensor Wipe</strong><small>Streak-free microfiber detailing for safety systems</small></div>
+            <span class="badge-teal">Included</span>
+          </div>
+          <div class="edv-row">
+            <div><strong>Cab &amp; Touchpoint Sanitization</strong><small>Vacuum, screens, wheel, console &amp; handles</small></div>
+            <span class="badge-teal">Included</span>
+          </div>
+          <div class="edv-row">
+            <div><strong>Service Log per Van</strong><small>Simple checklist tracking for fleet managers</small></div>
+            <span class="badge-teal">Included</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="container">
+        <div class="section-head">
+          <h2>How It Works</h2>
+          <p>Built to fit cleanly around your dispatch and RTS windows.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card" style="text-align: center;">
+            <div class="num" style="margin: 0 auto 16px;">1</div>
+            <h3>Quick Fleet Walkthrough</h3>
+            <p style="margin: 0;">Share van count, gas vs. EDV mix, and frequency for a custom quote.</p>
+          </article>
+          <article class="card" style="text-align: center;">
+            <div class="num" style="margin: 0 auto 16px;">2</div>
+            <h3>Off-Hours Scheduling</h3>
+            <p style="margin: 0;">Overnight, weekend, or low-traffic station windows so drivers never wait.</p>
+          </article>
+          <article class="card" style="text-align: center;">
+            <div class="num" style="margin: 0 auto 16px;">3</div>
+            <h3>Consistent Upkeep</h3>
+            <p style="margin: 0;">Reliable recurring service with one monthly invoice and ready vans.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="quote" style="background: #fff; border-top: 1px solid var(--border);">
+      <div class="container form-wrap">
+        <div class="section-head">
+          <h2>Request a Fleet Quote</h2>
+          <p>Share a few details about your fleet and we’ll respond within one business day.</p>
+        </div>
+
+        <form id="quoteForm" action="https://formspree.io/f/YOUR_FORMSPREE_ID" method="POST">
+          <div class="row-2">
+            <div>
+              <label class="field-label" for="name">Your Name *</label>
+              <input id="name" name="name" type="text" required placeholder="John Smith" />
+            </div>
+            <div>
+              <label class="field-label" for="company">DSP / Company Name *</label>
+              <input id="company" name="company" type="text" required placeholder="Apex Logistics LLC" />
+            </div>
+          </div>
+          <div class="row-2">
+            <div>
+              <label class="field-label" for="email">Work Email *</label>
+              <input id="email" name="email" type="email" required placeholder="ops@yourdsp.com" />
+            </div>
+            <div>
+              <label class="field-label" for="phone">Phone Number *</label>
+              <input id="phone" name="phone" type="tel" required placeholder="(555) 123-4567" />
+            </div>
+          </div>
+          <div class="row-2">
+            <div>
+              <label class="field-label" for="fleet_size">Approximate Fleet Size</label>
+              <select id="fleet_size" name="fleet_size">
+                <option value="1-10">1 – 10 Vans</option>
+                <option value="11-25" selected>11 – 25 Vans</option>
+                <option value="26-50">26 – 50 Vans</option>
+                <option value="50+">50+ Vans</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="station">Station Code / City (Optional)</label>
+              <input id="station" name="station" type="text" placeholder="e.g., DPH8 or Allentown, PA" />
+            </div>
+          </div>
+          <div>
+            <span class="field-label">Services You’re Interested In</span>
+            <div class="checks">
+              <label class="check-item"><input type="checkbox" name="services[]" value="Exterior Fleet Wash" /> Exterior Fleet Wash</label>
+              <label class="check-item"><input type="checkbox" name="services[]" value="Interior & Cab Sanitization" /> Interior &amp; Cab Sanitization</label>
+              <label class="check-item"><input type="checkbox" name="services[]" value="Cargo Bay Deep Clean" /> Cargo Bay Deep Clean</label>
+              <label class="check-item"><input type="checkbox" name="services[]" value="EDV Monthly Maintenance Plan" /> EDV Monthly Maintenance Plan</label>
+            </div>
+          </div>
+          <div>
+            <label class="field-label" for="notes">Additional Notes</label>
+            <textarea id="notes" name="notes" rows="4" placeholder="EDV count, preferred wash days/times, or upcoming inspections..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-navy">Send Quote Request</button>
+          <div id="formStatus" class="status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><strong style="color:#fff;">Benny’s <span style="color:var(--amber);">Fleet Service</span></strong> © 2026</div>
+      <div class="footer-links">
+        <a href="mailto:benny@bennysfleetservice.com">benny@bennysfleetservice.com</a>
+        <a href="#quote">Request a Quote</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileNav = document.getElementById('mobileNav');
+    menuBtn.addEventListener('click', () => {
+      const open = mobileNav.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+    });
+    mobileNav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileNav.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    const form = document.getElementById('quoteForm');
+    const statusEl = document.getElementById('formStatus');
+    form.addEventListener('submit', async (e) => {
+      if (form.action.includes('YOUR_FORMSPREE_ID')) return;
+      e.preventDefault();
+      statusEl.className = 'status';
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' },
+        });
+        if (res.ok) {
+          form.reset();
+          statusEl.textContent = 'Quote request sent. We will follow up within one business day.';
+          statusEl.className = 'status ok';
+        } else {
+          throw new Error('Submit failed');
+        }
+      } catch {
+        statusEl.textContent = 'Could not send right now. Please email benny@bennysfleetservice.com.';
+        statusEl.className = 'status err';
+      }
+    });
+  </script>
+</body>
+</html>
